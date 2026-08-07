@@ -1,6 +1,9 @@
 <?php
 
+use App\Http\Controllers\Admin\GameServerController;
 use App\Http\Controllers\Admin\InviteController as AdminInviteController;
+use App\Http\Controllers\Admin\LinkController;
+use App\Http\Controllers\Admin\MemberController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\InviteRegistrationController;
 use App\Http\Controllers\ProfileController;
@@ -30,6 +33,19 @@ Route::middleware('auth')->group(function () {
         Route::post('einladungen', [AdminInviteController::class, 'store'])->name('einladungen.store');
         Route::post('einladungen/{invite}/erneut-senden', [AdminInviteController::class, 'resend'])->name('einladungen.resend');
         Route::delete('einladungen/{invite}', [AdminInviteController::class, 'destroy'])->name('einladungen.destroy');
+
+        Route::get('server', [GameServerController::class, 'index'])->name('server.index');
+        Route::post('server', [GameServerController::class, 'store'])->name('server.store');
+        Route::patch('server/{gameServer}', [GameServerController::class, 'update'])->name('server.update');
+        Route::delete('server/{gameServer}', [GameServerController::class, 'destroy'])->name('server.destroy');
+
+        Route::get('verbindungen', [LinkController::class, 'index'])->name('verbindungen.index');
+        Route::post('verbindungen', [LinkController::class, 'store'])->name('verbindungen.store');
+        Route::patch('verbindungen/{link}', [LinkController::class, 'update'])->name('verbindungen.update');
+        Route::delete('verbindungen/{link}', [LinkController::class, 'destroy'])->name('verbindungen.destroy');
+
+        Route::get('mitglieder', [MemberController::class, 'index'])->name('mitglieder.index');
+        Route::patch('mitglieder/{member}', [MemberController::class, 'update'])->name('mitglieder.update');
     });
 });
 

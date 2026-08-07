@@ -17,8 +17,17 @@
                     </x-nav-link>
 
                     @if (Auth::user()->is_admin)
+                        <x-nav-link :href="route('admin.server.index')" :active="request()->routeIs('admin.server.*')">
+                            {{ __('Server') }}
+                        </x-nav-link>
+                        <x-nav-link :href="route('admin.verbindungen.index')" :active="request()->routeIs('admin.verbindungen.*')">
+                            {{ __('Verbindungen') }}
+                        </x-nav-link>
                         <x-nav-link :href="route('admin.einladungen.index')" :active="request()->routeIs('admin.einladungen.*')">
                             {{ __('Einladungen') }}
+                        </x-nav-link>
+                        <x-nav-link :href="route('admin.mitglieder.index')" :active="request()->routeIs('admin.mitglieder.*')">
+                            {{ __('Mitglieder') }}
                         </x-nav-link>
                     @endif
                 </div>
@@ -78,8 +87,17 @@
             </x-responsive-nav-link>
 
             @if (Auth::user()->is_admin)
+                <x-responsive-nav-link :href="route('admin.server.index')" :active="request()->routeIs('admin.server.*')">
+                    {{ __('Server') }}
+                </x-responsive-nav-link>
+                <x-responsive-nav-link :href="route('admin.verbindungen.index')" :active="request()->routeIs('admin.verbindungen.*')">
+                    {{ __('Verbindungen') }}
+                </x-responsive-nav-link>
                 <x-responsive-nav-link :href="route('admin.einladungen.index')" :active="request()->routeIs('admin.einladungen.*')">
                     {{ __('Einladungen') }}
+                </x-responsive-nav-link>
+                <x-responsive-nav-link :href="route('admin.mitglieder.index')" :active="request()->routeIs('admin.mitglieder.*')">
+                    {{ __('Mitglieder') }}
                 </x-responsive-nav-link>
             @endif
         </div>
