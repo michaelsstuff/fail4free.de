@@ -1,6 +1,6 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+        <h2 class="font-semibold text-xl text-gray-800 dark:text-slate-100 leading-tight">
             {{ __('Verbindungen') }}
         </h2>
     </x-slot>
@@ -8,20 +8,20 @@
     <div class="py-12">
         <div class="max-w-4xl mx-auto sm:px-6 lg:px-8 space-y-6">
             @if (session('status'))
-                <div class="rounded-md bg-green-50 px-4 py-3 text-sm text-green-700">
+                <div class="rounded-md bg-green-50 dark:bg-green-950/60 dark:border dark:border-green-900 px-4 py-3 text-sm text-green-700 dark:text-green-300">
                     {{ session('status') }}
                 </div>
             @endif
 
-            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg p-6">
-                <h3 class="font-medium text-gray-900 mb-4">{{ __('Neue Verbindung') }}</h3>
+            <div class="bg-white dark:bg-slate-900 dark:border dark:border-slate-800 overflow-hidden shadow-sm sm:rounded-lg p-6">
+                <h3 class="font-medium text-gray-900 dark:text-slate-100 mb-4">{{ __('Neue Verbindung') }}</h3>
 
                 <form method="POST" action="{{ route('admin.verbindungen.store') }}" class="grid grid-cols-1 sm:grid-cols-4 gap-4 items-end">
                     @csrf
 
                     <div>
                         <x-input-label for="type" value="Typ" />
-                        <select id="type" name="type" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm">
+                        <select id="type" name="type" class="mt-1 block w-full border-gray-300 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm">
                             <option value="teamspeak">TeamSpeak</option>
                             <option value="discord">Discord</option>
                             <option value="other">Sonstiges</option>
@@ -51,25 +51,25 @@
                 <x-input-error :messages="$errors->get('value')" class="mt-2" />
             </div>
 
-            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg divide-y divide-gray-200">
+            <div class="bg-white dark:bg-slate-900 dark:border dark:border-slate-800 overflow-hidden shadow-sm sm:rounded-lg divide-y divide-gray-200 dark:divide-slate-800">
                 @forelse ($links as $link)
                     <div class="p-4" x-data="{ editing: false }">
                         <div class="flex items-center justify-between" x-show="! editing">
                             <div>
-                                <span class="text-xs uppercase text-gray-400">{{ $link->typeLabel() }}</span>
-                                <p class="font-medium text-gray-900">{{ $link->label }}</p>
-                                <p class="text-sm text-gray-500">{{ $link->value }}</p>
+                                <span class="text-xs uppercase text-gray-400 dark:text-slate-500">{{ $link->typeLabel() }}</span>
+                                <p class="font-medium text-gray-900 dark:text-slate-100">{{ $link->label }}</p>
+                                <p class="text-sm text-gray-500 dark:text-slate-400">{{ $link->value }}</p>
                                 @if ($link->note)
-                                    <p class="text-sm text-gray-400">{{ $link->note }}</p>
+                                    <p class="text-sm text-gray-400 dark:text-slate-500">{{ $link->note }}</p>
                                 @endif
                             </div>
                             <div class="space-x-3 text-sm">
-                                <button type="button" x-on:click="editing = true" class="text-indigo-600 hover:text-indigo-900">{{ __('Bearbeiten') }}</button>
+                                <button type="button" x-on:click="editing = true" class="text-indigo-600 hover:text-indigo-900 dark:text-indigo-400 dark:hover:text-indigo-300">{{ __('Bearbeiten') }}</button>
                                 <form method="POST" action="{{ route('admin.verbindungen.destroy', $link) }}" class="inline"
                                     onsubmit="return confirm('{{ __('Verbindung wirklich löschen?') }}')">
                                     @csrf
                                     @method('DELETE')
-                                    <button type="submit" class="text-red-600 hover:text-red-900">{{ __('Löschen') }}</button>
+                                    <button type="submit" class="text-red-600 hover:text-red-900 dark:text-red-400 dark:hover:text-red-300">{{ __('Löschen') }}</button>
                                 </form>
                             </div>
                         </div>
@@ -81,7 +81,7 @@
 
                             <div>
                                 <x-input-label value="Typ" />
-                                <select name="type" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm">
+                                <select name="type" class="mt-1 block w-full border-gray-300 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm">
                                     <option value="teamspeak" @selected($link->type === 'teamspeak')>TeamSpeak</option>
                                     <option value="discord" @selected($link->type === 'discord')>Discord</option>
                                     <option value="other" @selected($link->type === 'other')>Sonstiges</option>
@@ -109,7 +109,7 @@
                         </form>
                     </div>
                 @empty
-                    <div class="p-6 text-sm text-gray-500 text-center">
+                    <div class="p-6 text-sm text-gray-500 dark:text-slate-400 text-center">
                         {{ __('Noch keine Verbindungen angelegt.') }}
                     </div>
                 @endforelse

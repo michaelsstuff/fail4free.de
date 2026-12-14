@@ -1,5 +1,5 @@
 <x-guest-layout>
-    <div class="mb-4 text-sm text-gray-600">
+    <div class="mb-4 text-sm text-gray-600 dark:text-slate-400">
         {{ __('Du wurdest eingeladen. Vergib einen Namen und ein Passwort, um dein Konto einzurichten.') }}
     </div>
 

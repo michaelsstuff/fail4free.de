@@ -45,4 +45,19 @@ class PoliturTest extends TestCase
         $forbidden->assertForbidden();
         $forbidden->assertSee('Kein Zugriff');
     }
+
+    public function test_pages_include_dark_mode_system_detection_and_toggle(): void
+    {
+        $user = User::factory()->create();
+
+        foreach ([
+            $this->get('/'),
+            $this->get('/login'),
+            $this->actingAs($user)->get('/start'),
+        ] as $response) {
+            $response->assertOk();
+            $response->assertSee('prefers-color-scheme: dark', false);
+            $response->assertSee('$store.theme.toggle()', false);
+        }
+    }
 }
