@@ -11,6 +11,10 @@ return new class extends Migration
      */
     public function up(): void
     {
+        if (Schema::hasTable('links')) {
+            return;
+        }
+
         Schema::create('links', function (Blueprint $table) {
             $table->id();
             $table->enum('type', ['teamspeak', 'discord', 'other']);

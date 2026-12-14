@@ -12,10 +12,16 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('users', function (Blueprint $table) {
-            $table->boolean('is_admin')->default(false)->after('password');
-            $table->boolean('is_active')->default(true)->after('is_admin');
-            $table->foreignId('invited_by')->nullable()->after('is_active')
-                ->constrained('users')->nullOnDelete();
+            if (! Schema::hasColumn('users', 'is_admin')) {
+                $table->boolean('is_admin')->default(false)->after('password');
+            }
+            if (! Schema::hasColumn('users', 'is_active')) {
+                $table->boolean('is_active')->default(true)->after('is_admin');
+            }
+            if (! Schema::hasColumn('users', 'invited_by')) {
+                $table->foreignId('invited_by')->nullable()->after('is_active')
+                    ->constrained('users')->nullOnDelete();
+            }
         });
     }
 

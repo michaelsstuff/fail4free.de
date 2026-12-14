@@ -11,6 +11,10 @@ return new class extends Migration
      */
     public function up(): void
     {
+        if (Schema::hasTable('game_servers')) {
+            return;
+        }
+
         Schema::create('game_servers', function (Blueprint $table) {
             $table->id();
             $table->string('name');
