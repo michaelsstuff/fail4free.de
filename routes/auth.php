@@ -17,12 +17,14 @@ Route::middleware('guest')->group(function () {
         ->name('password.request');
 
     Route::post('passwort-vergessen', [PasswordResetLinkController::class, 'store'])
+        ->middleware('throttle:6,1')
         ->name('password.email');
 
     Route::get('passwort-zuruecksetzen/{token}', [NewPasswordController::class, 'create'])
         ->name('password.reset');
 
     Route::post('passwort-zuruecksetzen', [NewPasswordController::class, 'store'])
+        ->middleware('throttle:6,1')
         ->name('password.store');
 });
 

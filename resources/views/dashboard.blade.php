@@ -18,10 +18,10 @@
                 @else
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                         @foreach ($links as $link)
-                            <div class="bg-white shadow-sm sm:rounded-lg p-4">
+                            <div class="bg-white shadow-sm border border-gray-200/70 sm:rounded-lg p-4">
                                 <div class="flex items-start justify-between">
                                     <div>
-                                        <span class="text-xs uppercase text-gray-400">{{ $link->type }}</span>
+                                        <span class="text-xs font-medium uppercase tracking-wide text-gray-400">{{ $link->typeLabel() }}</span>
                                         <p class="font-medium text-gray-900">{{ $link->label }}</p>
                                     </div>
                                 </div>
@@ -70,9 +70,9 @@
                                                 @endif
                                             </div>
 
-                                            <div class="flex items-center gap-6 text-sm">
+                                            <div class="flex flex-wrap items-center gap-6 text-sm">
                                                 <div class="flex items-center gap-2">
-                                                    <span class="text-gray-600">{{ $server->host }}@if($server->port):{{ $server->port }}@endif</span>
+                                                    <span class="font-mono text-gray-700">{{ $server->host }}@if($server->port):{{ $server->port }}@endif</span>
                                                     <x-copy-button :text="$server->host.($server->port ? ':'.$server->port : '')" />
                                                 </div>
 

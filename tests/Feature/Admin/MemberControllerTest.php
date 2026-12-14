@@ -72,4 +72,14 @@ class MemberControllerTest extends TestCase
         $this->assertGuest();
         $response->assertSessionHasErrors('email');
     }
+
+    public function test_deactivated_users_with_active_session_are_logged_out_on_next_request(): void
+    {
+        $user = User::factory()->create(['is_active' => false]);
+
+        $response = $this->actingAs($user)->get(route('start'));
+
+        $response->assertRedirect(route('login'));
+        $this->assertGuest();
+    }
 }

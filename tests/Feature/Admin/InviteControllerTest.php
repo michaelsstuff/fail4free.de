@@ -81,4 +81,27 @@ class InviteControllerTest extends TestCase
         $this->assertDatabaseHas('invites', ['email' => 'friend@example.com']);
         Mail::assertSent(InviteMail::class);
     }
+
+    public function test_prune_removes_only_long_expired_unaccepted_invites(): void
+    {
+        $admin = User::factory()->create(['is_admin' => true]);
+
+        [$oldExpired] = Invite::issue('old@example.com', $admin);
+        $oldExpired->update(['expires_at' => now()->subDays(31)]);
+
+        [$recentExpired] = Invite::issue('recent@example.com', $admin);
+        $recentExpired->update(['expires_at' => now()->subDays(2)]);
+
+        [$oldAccepted] = Invite::issue('accepted@example.com', $admin);
+        $oldAccepted->update(['expires_at' => now()->subDays(60), 'accepted_at' => now()->subDays(65)]);
+
+        [$open] = Invite::issue('open@example.com', $admin);
+
+        $this->artisan('model:prune')->assertSuccessful();
+
+        $this->assertDatabaseMissing('invites', ['id' => $oldExpired->id]);
+        $this->assertDatabaseHas('invites', ['id' => $recentExpired->id]);
+        $this->assertDatabaseHas('invites', ['id' => $oldAccepted->id]);
+        $this->assertDatabaseHas('invites', ['id' => $open->id]);
+    }
 }

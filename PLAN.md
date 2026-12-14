@@ -127,7 +127,7 @@ database/seeders/           AdminUserSeeder.php  ← legt den ersten Admin an (H
 resources/views/            layouts/app.blade.php, dashboard.blade.php,
                             auth/*, admin/*
 routes/web.php              alle Routen + die bedingte /__deploy-Route
-deploy/deploy.ps1           Build-Skript
+deploy/deploy.sh            Build-Skript
 deploy/README.md            einmalige konsoleH-Schritte
 .env.example                inkl. MAIL_*-Defaults für mail.your-server.de
 ```
@@ -140,7 +140,7 @@ mit ausgeführt (idempotent — legt nur an, wenn noch kein User existiert).
 
 ## Deploy-Ablauf (manuell, wie gewünscht)
 
-`deploy/deploy.ps1` erzeugt lokal einen fertigen `dist/`-Ordner:
+`deploy/deploy.sh` erzeugt lokal einen fertigen `dist/`-Ordner:
 
 1. `composer install --no-dev --optimize-autoloader`
 2. `npm ci && npm run build`
@@ -177,7 +177,7 @@ zu synchronisieren.
 1. **Gerüst** — Git-Repo, Laravel + Breeze, Tailwind, deutsche Übersetzungsdateien, `.gitignore`.
 2. **Auth & Invites** — öffentliche Registrierung entfernen, `invites`-Migration, Mail, Registrierungs-Flow, Admin-Middleware, Seeder.
 3. **Inhalte** — `links` und `game_servers` inkl. Admin-CRUD und Dashboard.
-4. **Deploy-Kette** — `deploy.ps1`, `/__deploy`-Route, `.env.example`, `deploy/README.md`.
+4. **Deploy-Kette** — `deploy.sh`, `/__deploy`-Route, `.env.example`, `deploy/README.md`.
 5. **Politur** — Layout/Design, `noindex`, Login-Throttling, Fehlerseiten.
 
 Nach Etappe 2 lohnt sich ein erster echter Upload — der Deploy ist wegen fehlendem SSH
@@ -208,23 +208,25 @@ der riskanteste Teil und sollte früh einmal durchgespielt sein, nicht erst am E
 
 ---
 
-## Offener Punkt: womit wird lokal installiert?
+## Lokale Toolchain (erledigt — Umzug auf openSUSE Tumbleweed/WSL)
 
-Der Rechner hat nur `git` — kein PHP, kein Composer, kein Node, kein MySQL. `winget` ist verfügbar.
-Drei gangbare Wege, noch nicht entschieden:
+Der ursprüngliche Plan ging von Windows aus (`winget`/Laragon/Docker Desktop, siehe
+Git-Historie dieser Datei). Das Verzeichnis wurde stattdessen auf einen Linux-Host
+umgezogen — openSUSE Tumbleweed unter WSL. Damit entfällt die Windows-Entscheidung:
+Tumbleweed ist Rolling-Release und führt PHP 8.5 bereits als Standardpaket, also direkt
+per `zypper` installiert, keine Portable-PHP-Bastelei nötig.
 
-- **Laragon** — bündelt Apache, PHP, MySQL, Composer und Node in einem Installer und ist auf
-  Windows der bequemste PHP-Dev-Stack. Haken: die mitgelieferte PHP-Version ist an Laragons
-  Release gebunden; PHP 8.5 muss ggf. manuell als „portable" PHP nachgelegt werden.
-- **winget einzeln** — `PHP.PHP` (Version explizit auf 8.5 pinnen), Composer, Node LTS, MariaDB.
-  Volle Kontrolle über die PHP-Version, dafür mehr Handarbeit bei `php.ini` (Extensions
-  `openssl`, `pdo_mysql`, `mbstring`, `fileinfo`, `curl`, `zip` aktivieren).
-- **Docker Desktop + Laravel Sail** — exakte Versionsparität, keine Verschmutzung des Systems.
-  Schwerstes Setup, und da der Deploy ohnehin manuell per SFTP läuft, bringt die Container-Parität
-  hier wenig.
+- **PHP 8.5** + Extensions (`openssl`, `pdo_mysql`, `mbstring`, `fileinfo`, `curl`, `zip`,
+  `tokenizer`, `dom`, `xmlreader`, `xmlwriter`, `ctype`, `bcmath`, `gd`, `intl`) über
+  `zypper install php8-cli php8-…`.
+- **Composer 2** über `php-composer2`.
+- **MariaDB** über `zypper install mariadb mariadb-client`, als systemd-Service (WSL
+  benötigt dafür `systemd=true` in `/etc/wsl.conf` + `wsl --shutdown`, da frische
+  WSL-Distros ohne systemd starten).
+- **Node/npm** war auf diesem Host bereits vorhanden.
 
-Empfehlung: **winget einzeln**, weil PHP 8.5 die explizite Vorgabe ist und dieser Weg als
-einziger die Version direkt festnagelt.
+Da Deploy ohnehin manuell per SFTP läuft, bringt Container-Parität (Docker/Sail) hier
+weiterhin wenig — das gilt unter Linux genauso wie unter Windows.
 
 ---
 

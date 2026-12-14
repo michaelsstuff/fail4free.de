@@ -56,7 +56,7 @@
                     <div class="p-4" x-data="{ editing: false }">
                         <div class="flex items-center justify-between" x-show="! editing">
                             <div>
-                                <span class="text-xs uppercase text-gray-400">{{ $link->type }}</span>
+                                <span class="text-xs uppercase text-gray-400">{{ $link->typeLabel() }}</span>
                                 <p class="font-medium text-gray-900">{{ $link->label }}</p>
                                 <p class="text-sm text-gray-500">{{ $link->value }}</p>
                                 @if ($link->note)

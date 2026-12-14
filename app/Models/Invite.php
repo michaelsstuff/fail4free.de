@@ -3,12 +3,27 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\MassPrunable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
 
 #[Fillable(['email', 'token_hash', 'invited_by', 'expires_at', 'accepted_at'])]
 class Invite extends Model
 {
+    use MassPrunable;
+
+    /**
+     * Unaccepted invites that expired over 30 days ago — keeps recently
+     * expired ones around in the admin list so they can still be resent.
+     *
+     * @return Builder<self>
+     */
+    public function prunable(): Builder
+    {
+        return static::whereNull('accepted_at')
+            ->where('expires_at', '<=', now()->subDays(30));
+    }
     /**
      * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<User, $this>
      */

@@ -18,6 +18,17 @@ class User extends Authenticatable
     use HasFactory, Notifiable;
 
     /**
+     * Mirror database column defaults so newly created models (e.g. right
+     * after invite registration before a fresh DB read) already carry them.
+     *
+     * @var array<string, mixed>
+     */
+    protected $attributes = [
+        'is_admin' => false,
+        'is_active' => true,
+    ];
+
+    /**
      * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<User, $this>
      */
     public function invitedBy()

@@ -5,19 +5,19 @@ use App\Http\Controllers\Admin\InviteController as AdminInviteController;
 use App\Http\Controllers\Admin\LinkController;
 use App\Http\Controllers\Admin\MemberController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\DeployController;
 use App\Http\Controllers\InviteRegistrationController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::view('/', 'welcome');
 
 Route::middleware('guest')->group(function () {
     Route::get('einladung/{token}', [InviteRegistrationController::class, 'create'])
         ->name('einladung.zeigen');
 
     Route::post('einladung/{token}', [InviteRegistrationController::class, 'store'])
+        ->middleware('throttle:6,1')
         ->name('einladung.registrieren');
 });
 
@@ -48,5 +48,11 @@ Route::middleware('auth')->group(function () {
         Route::patch('mitglieder/{member}', [MemberController::class, 'update'])->name('mitglieder.update');
     });
 });
+
+if (config('fail4free.deploy_key')) {
+    Route::get('__deploy/{key}', DeployController::class)
+        ->middleware('throttle:5,1')
+        ->name('deploy');
+}
 
 require __DIR__.'/auth.php';
